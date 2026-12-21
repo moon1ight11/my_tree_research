@@ -1,0 +1,205 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.header {
+    height: 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: var(--paper-panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+}
+
+.headerBrand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+}
+
+.btnGhost {
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+}
+
+.btnGhost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.main {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--ink-secondary);
+}
+
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    padding: 24px;
+    color: var(--ink-secondary);
+}
+
+.peopleList {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.personBtn {
+    padding: 8px 12px;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    width: 100%;
+    text-align: left;
+}
+
+.personBtn:hover {
+    border-color: var(--accent);
+}
+
+.muted {
+    color: var(--ink-tertiary);
+    font-size: 12px;
+}
+
+.fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--paper-bg);
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    box-shadow: 0 4px 16px var(--shadow);
+    z-index: 50;
+}
+
+.fab:hover {
+    background: var(--accent-hover);
+}
+
+.branches {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background: var(--paper-bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.branch,
+.branchActive {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    color: var(--ink-secondary);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+.branchActive {
+    background: var(--accent);
+    color: var(--paper-bg);
+}
+
+.branch:hover:not(.branchActive) {
+    color: var(--ink);
+    background: var(--paper-card);
+}
+
+.branchDotMale,
+.branchDotFemale {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.branchDotMale {
+    background: var(--male);
+}
+
+.branchDotFemale {
+    background: var(--female);
+}
+
+.branchActive .branchDotMale,
+.branchActive .branchDotFemale {
+    background: var(--paper-bg);
+}
+
+@media (max-width: 640px) {
+    .header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    .branches {
+        padding: 2px;
+    }
+
+    .branch,
+    .branchActive {
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+
+    .btnGhost {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+}

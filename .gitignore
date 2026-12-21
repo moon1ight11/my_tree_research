@@ -1,0 +1,25 @@
+# env
+.env
+backend/.env
+frontend/.env
+
+# go
+backend/bin/
+backend/uploads/
+backend/logs/
+*.exe
+*.test
+*.out
+
+# node
+frontend/node_modules/
+frontend/dist/
+
+# ide
+.idea/
+.vscode/
+*.swp
+
+# os
+.DS_Store
+ChangePlan.md

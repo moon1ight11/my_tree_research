@@ -1,0 +1,10 @@
+package photousecase
+
+import "fmt"
+
+func wrap(op string, err error) error {
+	if err == nil {
+		return nil
+	}
+	return fmt.Errorf("photousecase.%s: %w", op, err)
+}

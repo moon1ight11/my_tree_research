@@ -1,0 +1,93 @@
+.card {
+    width: 200px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 2px 8px var(--shadow);
+    cursor: pointer;
+    transition: border-color 150ms;
+}
+
+.card:hover {
+    border-color: var(--accent);
+}
+
+.selected {
+    border: 2px solid var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(139, 69, 19, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(139, 69, 19, 0);
+    }
+}
+
+.direct {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.22), 0 2px 8px var(--shadow);
+}
+
+.root {
+    border: 2px solid var(--accent);
+    background: var(--paper-panel);
+}
+
+.avatarImg {
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.avatarSvg {
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.name {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.nameLast {
+    font-weight: 700;
+}
+
+.nameFirst,
+.nameMiddle {
+    font-weight: 400;
+    color: var(--ink-secondary);
+}
+
+.years {
+    font-size: 12px;
+    color: var(--ink-secondary);
+}
+
+.handle {
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}

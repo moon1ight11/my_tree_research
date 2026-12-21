@@ -1,0 +1,33 @@
+.logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.lg {
+    gap: 10px;
+    font-size: 28px;
+}
+
+.sm {
+    gap: 8px;
+    font-size: 17px;
+}
+
+.mark {
+    flex-shrink: 0;
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+    .sm {
+        gap: 5px;
+        font-size: 13px;
+    }
+}

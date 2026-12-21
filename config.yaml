@@ -1,0 +1,28 @@
+server:
+  port: 8080
+  mode: development
+
+database:
+  host: localhost
+  port: 5432
+  name: mytreeresearch
+  user: mytreeresearch
+  sslmode: disable
+
+jwt:
+  ttl_hours: 8
+  cookie_name: access_token
+
+uploads:
+  base_dir: ./uploads
+  max_size_mb: 5
+  max_dimension: 1000
+
+cors:
+  allowed_origins:
+    - http://localhost:5173
+
+logger:
+  level: INFO
+  output: stdout
+  file_path: ./logs/app.log

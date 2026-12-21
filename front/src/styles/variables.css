@@ -1,0 +1,24 @@
+:root {
+    --paper-bg: #f5f0e1;
+    --paper-card: #ede4d0;
+    --paper-panel: #e8dcc8;
+    --ink: #2c2418;
+    --ink-secondary: #5c4f3d;
+    --ink-tertiary: #8a7d68;
+    --border: #c9bda4;
+    --border-strong: #a89878;
+    --accent: #8b4513;
+    --accent-hover: #6d360f;
+    --male: #3d5a80;
+    --female: #9d4e4e;
+    --unknown: #8a7d68;
+    --success: #5a7a3a;
+    --error: #a03030;
+    --warning: #b8860b;
+    --shadow: rgba(44, 36, 24, 0.15);
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+
+    --font-mono: 'PT Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+}

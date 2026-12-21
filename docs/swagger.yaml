@@ -1,0 +1,783 @@
+basePath: /api/v1
+definitions:
+  delivery_handlers_eventhandler.EventRequest:
+    properties:
+      description:
+        type: string
+      order_number:
+        type: integer
+      year:
+        type: integer
+    type: object
+  delivery_handlers_personhandler.PersonRequest:
+    properties:
+      birth_place:
+        type: string
+      birth_year:
+        type: integer
+      burial_place:
+        type: string
+      death_cause:
+        type: string
+      death_place:
+        type: string
+      death_year:
+        type: integer
+      father_id:
+        type: string
+      first_name:
+        type: string
+      gender:
+        type: string
+      is_alive:
+        type: string
+      last_name:
+        type: string
+      maiden_name:
+        type: string
+      middle_name:
+        type: string
+      mother_id:
+        type: string
+      occupation:
+        type: string
+      search_info:
+        type: string
+      spouse_info:
+        type: string
+    type: object
+  delivery_handlers_personhandler.PersonResponse:
+    properties:
+      age:
+        type: integer
+      birth_place:
+        type: string
+      birth_year:
+        type: integer
+      burial_place:
+        type: string
+      created_at:
+        type: string
+      death_cause:
+        type: string
+      death_place:
+        type: string
+      death_year:
+        type: integer
+      father_id:
+        type: string
+      first_name:
+        type: string
+      gender:
+        type: string
+      id:
+        type: string
+      is_alive:
+        type: string
+      last_name:
+        type: string
+      maiden_name:
+        type: string
+      middle_name:
+        type: string
+      mother_id:
+        type: string
+      occupation:
+        type: string
+      photo_path:
+        type: string
+      search_info:
+        type: string
+      spouse_info:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  delivery_handlers_personhandler.PersonWithEventsResponse:
+    properties:
+      age:
+        type: integer
+      birth_place:
+        type: string
+      birth_year:
+        type: integer
+      burial_place:
+        type: string
+      created_at:
+        type: string
+      death_cause:
+        type: string
+      death_place:
+        type: string
+      death_year:
+        type: integer
+      father_id:
+        type: string
+      first_name:
+        type: string
+      gender:
+        type: string
+      id:
+        type: string
+      is_alive:
+        type: string
+      last_name:
+        type: string
+      life_events:
+        items:
+          $ref: "#/definitions/domain.LifeEvent"
+        type: array
+      maiden_name:
+        type: string
+      middle_name:
+        type: string
+      mother_id:
+        type: string
+      occupation:
+        type: string
+      photo_path:
+        type: string
+      search_info:
+        type: string
+      spouse_info:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  delivery_handlers_userhandler.AuthRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  domain.BranchStats:
+    properties:
+      avg_lifespan_female:
+        type: number
+      avg_lifespan_male:
+        type: number
+      total:
+        type: integer
+    type: object
+  domain.GenerationCount:
+    properties:
+      count:
+        type: integer
+      generation:
+        type: integer
+    type: object
+  domain.LifeEvent:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      order_number:
+        type: integer
+      person_id:
+        type: string
+      updated_at:
+        type: string
+      year:
+        type: integer
+    type: object
+  domain.Statistics:
+    properties:
+      alive:
+        type: integer
+      avg_lifespan:
+        type: number
+      avg_lifespan_female:
+        type: number
+      avg_lifespan_male:
+        type: number
+      children:
+        type: integer
+      cousins:
+        type: integer
+      dead:
+        type: integer
+      fathers_branch:
+        $ref: "#/definitions/domain.BranchStats"
+      female:
+        type: integer
+      gender_unknown:
+        type: integer
+      generations_count:
+        type: integer
+      grandchildren:
+        type: integer
+      male:
+        type: integer
+      mothers_branch:
+        $ref: "#/definitions/domain.BranchStats"
+      nephews:
+        type: integer
+      people_by_generation:
+        items:
+          $ref: "#/definitions/domain.GenerationCount"
+        type: array
+      siblings:
+        type: integer
+      status_unknown:
+        type: integer
+      total_people:
+        type: integer
+      uncles_aunts:
+        type: integer
+    type: object
+  internal_delivery_handlers_eventhandler.EventRequest:
+    properties:
+      description:
+        type: string
+      order_number:
+        type: integer
+      year:
+        type: integer
+    type: object
+  internal_delivery_handlers_personhandler.PersonRequest:
+    properties:
+      birth_place:
+        type: string
+      birth_year:
+        type: integer
+      burial_place:
+        type: string
+      death_cause:
+        type: string
+      death_place:
+        type: string
+      death_year:
+        type: integer
+      father_id:
+        type: string
+      first_name:
+        type: string
+      gender:
+        type: string
+      is_alive:
+        type: string
+      last_name:
+        type: string
+      maiden_name:
+        type: string
+      middle_name:
+        type: string
+      mother_id:
+        type: string
+      occupation:
+        type: string
+      search_info:
+        type: string
+      spouse_info:
+        type: string
+    type: object
+  internal_delivery_handlers_personhandler.PersonResponse:
+    properties:
+      age:
+        type: integer
+      birth_place:
+        type: string
+      birth_year:
+        type: integer
+      burial_place:
+        type: string
+      created_at:
+        type: string
+      death_cause:
+        type: string
+      death_place:
+        type: string
+      death_year:
+        type: integer
+      father_id:
+        type: string
+      first_name:
+        type: string
+      gender:
+        type: string
+      id:
+        type: string
+      is_alive:
+        type: string
+      last_name:
+        type: string
+      maiden_name:
+        type: string
+      middle_name:
+        type: string
+      mother_id:
+        type: string
+      occupation:
+        type: string
+      photo_path:
+        type: string
+      search_info:
+        type: string
+      spouse_info:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  internal_delivery_handlers_personhandler.PersonWithEventsResponse:
+    properties:
+      age:
+        type: integer
+      birth_place:
+        type: string
+      birth_year:
+        type: integer
+      burial_place:
+        type: string
+      created_at:
+        type: string
+      death_cause:
+        type: string
+      death_place:
+        type: string
+      death_year:
+        type: integer
+      father_id:
+        type: string
+      first_name:
+        type: string
+      gender:
+        type: string
+      id:
+        type: string
+      is_alive:
+        type: string
+      last_name:
+        type: string
+      life_events:
+        items:
+          $ref: "#/definitions/domain.LifeEvent"
+        type: array
+      maiden_name:
+        type: string
+      middle_name:
+        type: string
+      mother_id:
+        type: string
+      occupation:
+        type: string
+      photo_path:
+        type: string
+      search_info:
+        type: string
+      spouse_info:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  internal_delivery_handlers_userhandler.AuthRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  my_tree_research_internal_delivery_httperrors.Response:
+    properties:
+      error:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API для ведения личного генеалогического дерева.
+  title: mytreeresearch API
+  version: "1.0"
+paths:
+  /private/auth/logout:
+    post:
+      description: Очищает cookie access_token.
+      responses:
+        "204":
+          description: No Content
+      security:
+        - CookieAuth: []
+      summary: Выход
+      tags:
+        - auth
+  /private/events/{id}:
+    delete:
+      parameters:
+        - description: UUID события
+          in: path
+          name: id
+          required: true
+          type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Удалить событие
+      tags:
+        - events
+    put:
+      consumes:
+        - application/json
+      parameters:
+        - description: UUID события
+          in: path
+          name: id
+          required: true
+          type: string
+        - description: событие
+          in: body
+          name: request
+          required: true
+          schema:
+            $ref: "#/definitions/delivery_handlers_eventhandler.EventRequest"
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: "#/definitions/domain.LifeEvent"
+        "400":
+          description: Bad Request
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+        "404":
+          description: Not Found
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Обновить событие
+      tags:
+        - events
+  /private/people:
+    get:
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: "#/definitions/delivery_handlers_personhandler.PersonResponse"
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Список людей
+      tags:
+        - people
+    post:
+      consumes:
+        - application/json
+      parameters:
+        - description: данные человека
+          in: body
+          name: request
+          required: true
+          schema:
+            $ref: "#/definitions/delivery_handlers_personhandler.PersonRequest"
+      produces:
+        - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: "#/definitions/delivery_handlers_personhandler.PersonResponse"
+        "400":
+          description: Bad Request
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Создать человека
+      tags:
+        - people
+  /private/people/{id}:
+    delete:
+      parameters:
+        - description: UUID человека
+          in: path
+          name: id
+          required: true
+          type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+        "409":
+          description: есть дети / корень
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Удалить человека
+      tags:
+        - people
+    get:
+      parameters:
+        - description: UUID человека
+          in: path
+          name: id
+          required: true
+          type: string
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: "#/definitions/delivery_handlers_personhandler.PersonWithEventsResponse"
+        "404":
+          description: Not Found
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Человек с событиями
+      tags:
+        - people
+    put:
+      consumes:
+        - application/json
+      parameters:
+        - description: UUID человека
+          in: path
+          name: id
+          required: true
+          type: string
+        - description: данные человека
+          in: body
+          name: request
+          required: true
+          schema:
+            $ref: "#/definitions/delivery_handlers_personhandler.PersonRequest"
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: "#/definitions/delivery_handlers_personhandler.PersonResponse"
+        "400":
+          description: Bad Request
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+        "404":
+          description: Not Found
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Обновить человека
+      tags:
+        - people
+  /private/people/{id}/events:
+    post:
+      consumes:
+        - application/json
+      parameters:
+        - description: UUID человека
+          in: path
+          name: id
+          required: true
+          type: string
+        - description: событие
+          in: body
+          name: request
+          required: true
+          schema:
+            $ref: "#/definitions/delivery_handlers_eventhandler.EventRequest"
+      produces:
+        - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: "#/definitions/domain.LifeEvent"
+        "400":
+          description: Bad Request
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+        "404":
+          description: Not Found
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Создать событие
+      tags:
+        - events
+  /private/people/{id}/photo:
+    delete:
+      parameters:
+        - description: UUID человека
+          in: path
+          name: id
+          required: true
+          type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Удалить фото
+      tags:
+        - photo
+    post:
+      consumes:
+        - multipart/form-data
+      parameters:
+        - description: UUID человека
+          in: path
+          name: id
+          required: true
+          type: string
+        - description: изображение (jpeg/png/webp)
+          in: formData
+          name: file
+          required: true
+          type: file
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: photo_path
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+        "404":
+          description: Not Found
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+        "413":
+          description: Request Entity Too Large
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Загрузить фото
+      tags:
+        - photo
+  /private/statistics:
+    get:
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: "#/definitions/domain.Statistics"
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      security:
+        - CookieAuth: []
+      summary: Статистика по дереву
+      tags:
+        - statistics
+  /public/auth/login:
+    post:
+      consumes:
+        - application/json
+      description: Проверяет email/password, ставит cookie access_token.
+      parameters:
+        - description: email + password
+          in: body
+          name: request
+          required: true
+          schema:
+            $ref: "#/definitions/delivery_handlers_userhandler.AuthRequest"
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: access_token
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      summary: Вход
+      tags:
+        - auth
+  /public/auth/register:
+    post:
+      consumes:
+        - application/json
+      description: Создаёт пользователя, ставит cookie access_token.
+      parameters:
+        - description: email + password
+          in: body
+          name: request
+          required: true
+          schema:
+            $ref: "#/definitions/delivery_handlers_userhandler.AuthRequest"
+      produces:
+        - application/json
+      responses:
+        "201":
+          description: access_token
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+        "409":
+          description: Conflict
+          schema:
+            $ref: "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+      summary: Регистрация
+      tags:
+        - auth
+schemes:
+  - http
+  - https
+securityDefinitions:
+  CookieAuth:
+    in: cookie
+    name: access_token
+    type: apiKey
+swagger: "2.0"

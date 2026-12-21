@@ -1,0 +1,1216 @@
+{
+    "schemes": [
+        "http",
+        "https"
+    ],
+    "swagger": "2.0",
+    "info": {
+        "description": "API для ведения личного генеалогического дерева.",
+        "title": "mytreeresearch API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/api/v1",
+    "paths": {
+        "/private/auth/logout": {
+            "post": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "description": "Очищает cookie access_token.",
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Выход",
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
+        "/private/events/{id}": {
+            "put": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "events"
+                ],
+                "summary": "Обновить событие",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "UUID события",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "событие",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/delivery_handlers_eventhandler.EventRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/domain.LifeEvent"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "tags": [
+                    "events"
+                ],
+                "summary": "Удалить событие",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "UUID события",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/private/people": {
+            "get": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "people"
+                ],
+                "summary": "Список людей",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/delivery_handlers_personhandler.PersonResponse"
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "people"
+                ],
+                "summary": "Создать человека",
+                "parameters": [
+                    {
+                        "description": "данные человека",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/delivery_handlers_personhandler.PersonRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/delivery_handlers_personhandler.PersonResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/private/people/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "people"
+                ],
+                "summary": "Человек с событиями",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "UUID человека",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/delivery_handlers_personhandler.PersonWithEventsResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "people"
+                ],
+                "summary": "Обновить человека",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "UUID человека",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "данные человека",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/delivery_handlers_personhandler.PersonRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/delivery_handlers_personhandler.PersonResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "tags": [
+                    "people"
+                ],
+                "summary": "Удалить человека",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "UUID человека",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    },
+                    "409": {
+                        "description": "есть дети / корень",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/private/people/{id}/events": {
+            "post": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "events"
+                ],
+                "summary": "Создать событие",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "UUID человека",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "событие",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/delivery_handlers_eventhandler.EventRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/domain.LifeEvent"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/private/people/{id}/photo": {
+            "post": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "photo"
+                ],
+                "summary": "Загрузить фото",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "UUID человека",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "изображение (jpeg/png/webp)",
+                        "name": "file",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "photo_path",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    },
+                    "413": {
+                        "description": "Request Entity Too Large",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "tags": [
+                    "photo"
+                ],
+                "summary": "Удалить фото",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "UUID человека",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/private/statistics": {
+            "get": {
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "statistics"
+                ],
+                "summary": "Статистика по дереву",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/domain.Statistics"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/public/auth/login": {
+            "post": {
+                "description": "Проверяет email/password, ставит cookie access_token.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Вход",
+                "parameters": [
+                    {
+                        "description": "email + password",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/delivery_handlers_userhandler.AuthRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "access_token",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/public/auth/register": {
+            "post": {
+                "description": "Создаёт пользователя, ставит cookie access_token.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Регистрация",
+                "parameters": [
+                    {
+                        "description": "email + password",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/delivery_handlers_userhandler.AuthRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "access_token",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/my_tree_research_internal_delivery_httperrors.Response"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "delivery_handlers_eventhandler.EventRequest": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "order_number": {
+                    "type": "integer"
+                },
+                "year": {
+                    "type": "integer"
+                }
+            }
+        },
+        "delivery_handlers_personhandler.PersonRequest": {
+            "type": "object",
+            "properties": {
+                "birth_place": {
+                    "type": "string"
+                },
+                "birth_year": {
+                    "type": "integer"
+                },
+                "burial_place": {
+                    "type": "string"
+                },
+                "death_cause": {
+                    "type": "string"
+                },
+                "death_place": {
+                    "type": "string"
+                },
+                "death_year": {
+                    "type": "integer"
+                },
+                "father_id": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "is_alive": {
+                    "type": "string"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "maiden_name": {
+                    "type": "string"
+                },
+                "middle_name": {
+                    "type": "string"
+                },
+                "mother_id": {
+                    "type": "string"
+                },
+                "occupation": {
+                    "type": "string"
+                },
+                "search_info": {
+                    "type": "string"
+                },
+                "spouse_info": {
+                    "type": "string"
+                }
+            }
+        },
+        "delivery_handlers_personhandler.PersonResponse": {
+            "type": "object",
+            "properties": {
+                "age": {
+                    "type": "integer"
+                },
+                "birth_place": {
+                    "type": "string"
+                },
+                "birth_year": {
+                    "type": "integer"
+                },
+                "burial_place": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "death_cause": {
+                    "type": "string"
+                },
+                "death_place": {
+                    "type": "string"
+                },
+                "death_year": {
+                    "type": "integer"
+                },
+                "father_id": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_alive": {
+                    "type": "string"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "maiden_name": {
+                    "type": "string"
+                },
+                "middle_name": {
+                    "type": "string"
+                },
+                "mother_id": {
+                    "type": "string"
+                },
+                "occupation": {
+                    "type": "string"
+                },
+                "photo_path": {
+                    "type": "string"
+                },
+                "search_info": {
+                    "type": "string"
+                },
+                "spouse_info": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "delivery_handlers_personhandler.PersonWithEventsResponse": {
+            "type": "object",
+            "properties": {
+                "age": {
+                    "type": "integer"
+                },
+                "birth_place": {
+                    "type": "string"
+                },
+                "birth_year": {
+                    "type": "integer"
+                },
+                "burial_place": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "death_cause": {
+                    "type": "string"
+                },
+                "death_place": {
+                    "type": "string"
+                },
+                "death_year": {
+                    "type": "integer"
+                },
+                "father_id": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_alive": {
+                    "type": "string"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "life_events": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/domain.LifeEvent"
+                    }
+                },
+                "maiden_name": {
+                    "type": "string"
+                },
+                "middle_name": {
+                    "type": "string"
+                },
+                "mother_id": {
+                    "type": "string"
+                },
+                "occupation": {
+                    "type": "string"
+                },
+                "photo_path": {
+                    "type": "string"
+                },
+                "search_info": {
+                    "type": "string"
+                },
+                "spouse_info": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "delivery_handlers_userhandler.AuthRequest": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "domain.BranchStats": {
+            "type": "object",
+            "properties": {
+                "avg_lifespan_female": {
+                    "type": "number"
+                },
+                "avg_lifespan_male": {
+                    "type": "number"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "domain.GenerationCount": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "type": "integer"
+                },
+                "generation": {
+                    "type": "integer"
+                }
+            }
+        },
+        "domain.LifeEvent": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "order_number": {
+                    "type": "integer"
+                },
+                "person_id": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "year": {
+                    "type": "integer"
+                }
+            }
+        },
+        "domain.Statistics": {
+            "type": "object",
+            "properties": {
+                "alive": {
+                    "type": "integer"
+                },
+                "avg_lifespan": {
+                    "type": "number"
+                },
+                "avg_lifespan_female": {
+                    "type": "number"
+                },
+                "avg_lifespan_male": {
+                    "type": "number"
+                },
+                "children": {
+                    "type": "integer"
+                },
+                "cousins": {
+                    "type": "integer"
+                },
+                "dead": {
+                    "type": "integer"
+                },
+                "fathers_branch": {
+                    "$ref": "#/definitions/domain.BranchStats"
+                },
+                "female": {
+                    "type": "integer"
+                },
+                "gender_unknown": {
+                    "type": "integer"
+                },
+                "generations_count": {
+                    "type": "integer"
+                },
+                "grandchildren": {
+                    "type": "integer"
+                },
+                "male": {
+                    "type": "integer"
+                },
+                "mothers_branch": {
+                    "$ref": "#/definitions/domain.BranchStats"
+                },
+                "nephews": {
+                    "type": "integer"
+                },
+                "people_by_generation": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/domain.GenerationCount"
+                    }
+                },
+                "siblings": {
+                    "type": "integer"
+                },
+                "status_unknown": {
+                    "type": "integer"
+                },
+                "total_people": {
+                    "type": "integer"
+                },
+                "uncles_aunts": {
+                    "type": "integer"
+                }
+            }
+        },
+        "internal_delivery_handlers_eventhandler.EventRequest": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "order_number": {
+                    "type": "integer"
+                },
+                "year": {
+                    "type": "integer"
+                }
+            }
+        },
+        "internal_delivery_handlers_personhandler.PersonRequest": {
+            "type": "object",
+            "properties": {
+                "birth_place": {
+                    "type": "string"
+                },
+                "birth_year": {
+                    "type": "integer"
+                },
+                "burial_place": {
+                    "type": "string"
+                },
+                "death_cause": {
+                    "type": "string"
+                },
+                "death_place": {
+                    "type": "string"
+                },
+                "death_year": {
+                    "type": "integer"
+                },
+                "father_id": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "is_alive": {
+                    "type": "string"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "maiden_name": {
+                    "type": "string"
+                },
+                "middle_name": {
+                    "type": "string"
+                },
+                "mother_id": {
+                    "type": "string"
+                },
+                "occupation": {
+                    "type": "string"
+                },
+                "search_info": {
+                    "type": "string"
+                },
+                "spouse_info": {
+                    "type": "string"
+                }
+            }
+        },
+        "internal_delivery_handlers_personhandler.PersonResponse": {
+            "type": "object",
+            "properties": {
+                "age": {
+                    "type": "integer"
+                },
+                "birth_place": {
+                    "type": "string"
+                },
+                "birth_year": {
+                    "type": "integer"
+                },
+                "burial_place": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "death_cause": {
+                    "type": "string"
+                },
+                "death_place": {
+                    "type": "string"
+                },
+                "death_year": {
+                    "type": "integer"
+                },
+                "father_id": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_alive": {
+                    "type": "string"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "maiden_name": {
+                    "type": "string"
+                },
+                "middle_name": {
+                    "type": "string"
+                },
+                "mother_id": {
+                    "type": "string"
+                },
+                "occupation": {
+                    "type": "string"
+                },
+                "photo_path": {
+                    "type": "string"
+                },
+                "search_info": {
+                    "type": "string"
+                },
+                "spouse_info": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "internal_delivery_handlers_personhandler.PersonWithEventsResponse": {
+            "type": "object",
+            "properties": {
+                "age": {
+                    "type": "integer"
+                },
+                "birth_place": {
+                    "type": "string"
+                },
+                "birth_year": {
+                    "type": "integer"
+                },
+                "burial_place": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "death_cause": {
+                    "type": "string"
+                },
+                "death_place": {
+                    "type": "string"
+                },
+                "death_year": {
+                    "type": "integer"
+                },
+                "father_id": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_alive": {
+                    "type": "string"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "life_events": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/domain.LifeEvent"
+                    }
+                },
+                "maiden_name": {
+                    "type": "string"
+                },
+                "middle_name": {
+                    "type": "string"
+                },
+                "mother_id": {
+                    "type": "string"
+                },
+                "occupation": {
+                    "type": "string"
+                },
+                "photo_path": {
+                    "type": "string"
+                },
+                "search_info": {
+                    "type": "string"
+                },
+                "spouse_info": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "internal_delivery_handlers_userhandler.AuthRequest": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "my_tree_research_internal_delivery_httperrors.Response": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "CookieAuth": {
+            "type": "apiKey",
+            "name": "access_token",
+            "in": "cookie"
+        }
+    }
+}

@@ -1,0 +1,17 @@
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    pointer-events: none;
+}
+
+.direct {
+    background: var(--accent);
+}
+
+.handle {
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}

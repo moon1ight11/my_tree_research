@@ -3,6 +3,7 @@ import { ReactFlow, Controls, Background, MiniMap, applyNodeChanges } from '@xyf
 import '@xyflow/react/dist/style.css'
 import PersonCard from '../PersonCard/PersonCard'
 import UnionNode from './UnionNode'
+import ExportControl from './ExportControl'
 import { layoutTree, repositionJunctions } from '../../utils/treeLayout'
 import styles from './TreeView.module.css'
 
@@ -26,7 +27,7 @@ function miniMapColor(node) {
     return MINIMAP_COLORS.neutral
 }
 
-export default function TreeView({ people, rootId, branch, positions, onMovePerson, onNodeClick }) {
+export default function TreeView({ people, rootId, branch, positions, onMovePerson, onNodeClick, editable = false }) {
     const layout = useMemo(
         () => layoutTree(people, rootId, branch),
         [people, rootId, branch],
@@ -35,7 +36,8 @@ export default function TreeView({ people, rootId, branch, positions, onMovePers
     const buildNodes = useCallback(() => {
         const withOverrides = layout.nodes.map((n) => {
             if (n.type === 'person' && positions && positions[n.id]) {
-                return { ...n, position: positions[n.id] }
+                // The generation row (Y) stays fixed; only the saved X is applied.
+                return { ...n, position: { x: positions[n.id].x, y: n.position.y } }
             }
             return n
         })
@@ -50,7 +52,17 @@ export default function TreeView({ people, rootId, branch, positions, onMovePers
     }, [buildNodes])
 
     const onNodesChange = useCallback((changes) => {
-        setNodes((nds) => repositionJunctions(applyNodeChanges(changes, nds)))
+        setNodes((nds) => {
+            // Generation rows are fixed: ignore any vertical movement, keep X only.
+            const fixedY = new Map(nds.map((n) => [n.id, n.position.y]))
+            const pinned = changes.map((ch) => {
+                if (ch.type !== 'position') return ch
+                const base = ch.position ?? ch.positionAbsolute
+                if (!base) return ch
+                return { ...ch, position: { x: base.x, y: fixedY.get(ch.id) ?? base.y } }
+            })
+            return repositionJunctions(applyNodeChanges(pinned, nds))
+        })
     }, [])
 
     const onNodeDragStop = useCallback(
@@ -84,7 +96,7 @@ export default function TreeView({ people, rootId, branch, positions, onMovePers
                 fitViewOptions={{ padding: 0.2, maxZoom: 1 }}
                 minZoom={0.1}
                 maxZoom={1.5}
-                nodesDraggable
+                nodesDraggable={editable}
                 nodesConnectable={false}
                 elementsSelectable={false}
                 proOptions={{ hideAttribution: true }}
@@ -98,6 +110,7 @@ export default function TreeView({ people, rootId, branch, positions, onMovePers
                     maskColor="rgba(44, 36, 24, 0.08)"
                 />
                 <Background color="var(--border)" gap={24} size={1} />
+                <ExportControl />
             </ReactFlow>
         </div>
     )

@@ -9,6 +9,7 @@ import { positionsApi } from '../../api/positions'
 import TreeView from '../../components/TreeView/TreeView'
 import PersonModal from '../../components/PersonModal/PersonModal'
 import StatisticsPanel from '../../components/StatisticsPanel/StatisticsPanel'
+import Timeline from '../../components/Timeline/Timeline'
 import Logo from '../../components/Logo/Logo'
 import styles from './TreePage.module.css'
 
@@ -41,6 +42,8 @@ export default function TreePage() {
     const [modal, setModal] = useState({ mode: null, person: null })
     const [modalKey, setModalKey] = useState(0)
     const [statsOpen, setStatsOpen] = useState(false)
+    const [timelineOpen, setTimelineOpen] = useState(false)
+    const [editPositions, setEditPositions] = useState(false)
     const [branch, setBranch] = useState('father')
 
     const { data: savedPositions } = useQuery({
@@ -197,8 +200,19 @@ export default function TreePage() {
                 </div>
 
                 <div className={styles.actions}>
-                    <button onClick={resetLayout} className={styles.btnGhost}>
-                        Сбросить
+                    <button
+                        onClick={() => setEditPositions((v) => !v)}
+                        className={editPositions ? styles.branchActive : styles.btnGhost}
+                    >
+                        {editPositions ? 'Готово' : 'Редактировать дерево'}
+                    </button>
+                    {editPositions && (
+                        <button onClick={resetLayout} className={styles.btnGhost}>
+                            Сбросить позиции
+                        </button>
+                    )}
+                    <button onClick={() => setTimelineOpen(true)} className={styles.btnGhost}>
+                        Таймлайн
                     </button>
                     <button onClick={() => setStatsOpen(true)} className={styles.btnGhost}>
                         Статистика
@@ -223,6 +237,7 @@ export default function TreePage() {
                         positions={savedPositions ?? {}}
                         onMovePerson={onMovePerson}
                         onNodeClick={openView}
+                        editable={editPositions}
                     />
                 )}
             </main>
@@ -244,6 +259,13 @@ export default function TreePage() {
             />
 
             <StatisticsPanel open={statsOpen} onClose={() => setStatsOpen(false)} />
+
+            <Timeline
+                open={timelineOpen}
+                onClose={() => setTimelineOpen(false)}
+                people={filtered}
+                onPersonClick={openView}
+            />
         </div>
     )
 }

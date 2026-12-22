@@ -41,6 +41,7 @@ func NewRouter(a *app.App) *gin.Engine {
 		priv.PUT("/people/:id", a.Handlers.Person.Update)
 		priv.DELETE("/people/:id", a.Handlers.Person.Delete)
 
+		priv.GET("/events", a.Handlers.Event.List)
 		priv.POST("/people/:id/events", a.Handlers.Event.Create)
 		priv.PUT("/events/:id", a.Handlers.Event.Update)
 		priv.DELETE("/events/:id", a.Handlers.Event.Delete)

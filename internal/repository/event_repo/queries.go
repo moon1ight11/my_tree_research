@@ -35,6 +35,35 @@ func (r *EventRepo) ListByPerson(ctx context.Context, personID uuid.UUID) ([]dom
 	return events, nil
 }
 
+// ListByUser возвращает все события пользователя (по всем его людям).
+func (r *EventRepo) ListByUser(ctx context.Context, userID uuid.UUID) ([]domain.LifeEvent, error) {
+	query := `
+        SELECT e.id, e.person_id, e.year, e.description, e.order_number, e.created_at, e.updated_at
+        FROM life_events e
+        JOIN people p ON p.id = e.person_id
+        WHERE p.user_id = $1
+        ORDER BY e.year, e.order_number, e.id`
+
+	rows, err := r.q.QueryContext(ctx, query, userID)
+	if err != nil {
+		return nil, fmt.Errorf("lifeevent.ListByUser: %w", repoerrors.Map(err))
+	}
+	defer rows.Close()
+
+	var events []domain.LifeEvent
+	for rows.Next() {
+		var e domain.LifeEvent
+		if err := scanEvent(rows, &e); err != nil {
+			return nil, fmt.Errorf("lifeevent.ListByUser: scan: %w", err)
+		}
+		events = append(events, e)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("lifeevent.ListByUser: rows: %w", repoerrors.Map(err))
+	}
+	return events, nil
+}
+
 // GetByIDForUser — проверка принадлежности через JOIN с people.
 // ТЗ §5.1: "Для LifeEvent: JOIN people ... WHERE life_events.id = $1 AND people.user_id = $2".
 func (r *EventRepo) GetByIDForUser(ctx context.Context, id, userID uuid.UUID) (*domain.LifeEvent, error) {

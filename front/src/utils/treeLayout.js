@@ -5,6 +5,7 @@ const NODE_H = 80
 const NODESEP = 60
 const RANKSEP = 110
 const JUNCTION_SIZE = 8
+const ROW_HEIGHT = 200
 
 function buildChildrenMap(people) {
     const childrenOf = new Map()
@@ -81,6 +82,13 @@ export function layoutTree(people, rootId, branch = 'father') {
         centerY.set(p.id, n?.y ?? 0)
     }
 
+    // Generation = dagre rank. In a TB layout every node of the same rank shares
+    // the same dagre Y, so we map each distinct Y to a row index and pin every
+    // person to a fixed horizontal row. Only X may then be changed by dragging.
+    const distinctYs = [...new Set(people.map((p) => g.node(p.id)?.y ?? 0))].sort((a, b) => a - b)
+    const rankByY = new Map(distinctYs.map((y, i) => [y, i]))
+    const rankOf = (id) => rankByY.get(g.node(id)?.y ?? 0) ?? 0
+
     // Direct line = all direct ancestors of the root (the whole ancestor tree).
     const ancestors = new Set()
     const queue = [root.id]
@@ -116,7 +124,7 @@ export function layoutTree(people, rootId, branch = 'father') {
             type: 'person',
             position: {
                 x: (centerX.get(p.id) ?? 0) - NODE_W / 2,
-                y: (centerY.get(p.id) ?? 0) - NODE_H / 2,
+                y: rankOf(p.id) * ROW_HEIGHT,
             },
             data: { person: p, isRoot: p.id === root.id, direct: ancestors.has(p.id) },
         })

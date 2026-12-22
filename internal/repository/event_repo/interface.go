@@ -9,6 +9,7 @@ import (
 
 type EventRepository interface {
 	ListByPerson(ctx context.Context, personID uuid.UUID) ([]domain.LifeEvent, error)
+	ListByUser(ctx context.Context, userID uuid.UUID) ([]domain.LifeEvent, error)
 	GetByIDForUser(ctx context.Context, id, userID uuid.UUID) (*domain.LifeEvent, error)
 	Create(ctx context.Context, e *domain.LifeEvent) (*domain.LifeEvent, error)
 	Update(ctx context.Context, e *domain.LifeEvent) (*domain.LifeEvent, error)

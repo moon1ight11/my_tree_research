@@ -11,6 +11,24 @@ import (
 	"my_tree_research/internal/domain"
 )
 
+// List godoc
+// @Summary Все события пользователя
+// @Tags events
+// @Security CookieAuth
+// @Produce json
+// @Success 200 {array} domain.LifeEvent
+// @Failure 401 {object} httperrors.Response
+// @Router /private/events [get]
+func (h *EventHandler) List(c *gin.Context) {
+	userID := middleware.UserID(c)
+	events, err := h.uc.List(c.Request.Context(), userID)
+	if err != nil {
+		httperrors.Write(c, err, h.logger)
+		return
+	}
+	c.JSON(http.StatusOK, events)
+}
+
 // Create godoc
 // @Summary Создать событие
 // @Tags events

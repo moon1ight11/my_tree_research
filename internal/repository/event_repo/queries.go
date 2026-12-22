@@ -35,7 +35,6 @@ func (r *EventRepo) ListByPerson(ctx context.Context, personID uuid.UUID) ([]dom
 	return events, nil
 }
 
-// ListByUser возвращает все события пользователя (по всем его людям).
 func (r *EventRepo) ListByUser(ctx context.Context, userID uuid.UUID) ([]domain.LifeEvent, error) {
 	query := `
         SELECT e.id, e.person_id, e.year, e.description, e.order_number, e.created_at, e.updated_at
@@ -64,8 +63,6 @@ func (r *EventRepo) ListByUser(ctx context.Context, userID uuid.UUID) ([]domain.
 	return events, nil
 }
 
-// GetByIDForUser — проверка принадлежности через JOIN с people.
-// ТЗ §5.1: "Для LifeEvent: JOIN people ... WHERE life_events.id = $1 AND people.user_id = $2".
 func (r *EventRepo) GetByIDForUser(ctx context.Context, id, userID uuid.UUID) (*domain.LifeEvent, error) {
 	query := `
         SELECT e.id, e.person_id, e.year, e.description, e.order_number, e.created_at, e.updated_at
@@ -113,7 +110,6 @@ func (r *EventRepo) Update(ctx context.Context, e *domain.LifeEvent) (*domain.Li
 	return out, nil
 }
 
-// DeleteForUser — удаление с проверкой принадлежности через JOIN.
 func (r *EventRepo) DeleteForUser(ctx context.Context, id, userID uuid.UUID) error {
 	const query = `
         DELETE FROM life_events e

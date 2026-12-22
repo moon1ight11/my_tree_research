@@ -13,6 +13,5 @@ UPDATE ON person_positions FOR EACH ROW
 EXECUTE FUNCTION set_updated_at ();
 
 -- +goose StatementEnd
-
 -- +goose Down
 DROP TABLE IF EXISTS person_positions;

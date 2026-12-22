@@ -31,9 +31,6 @@ function findRoot(people, byId, rootId) {
     return root
 }
 
-/* Positions are computed by dagre (layered graph with crossing minimisation).
-   Couples are modelled implicitly through parent→child edges; rendering then
-   uses junction «bus» nodes and highlights the whole ancestor tree. */
 export function layoutTree(people, rootId, branch = 'father') {
     if (!people || people.length === 0) {
         return { nodes: [], edges: [] }
@@ -42,7 +39,6 @@ export function layoutTree(people, rootId, branch = 'father') {
     const byId = new Map(people.map((p) => [p.id, p]))
     const root = findRoot(people, byId, rootId)
 
-    // Unions (couples): a child's recorded parents form one union.
     const unionOfChild = new Map()
     const unions = new Map()
     for (const p of people) {
@@ -61,7 +57,6 @@ export function layoutTree(people, rootId, branch = 'father') {
         unions.get(key).children.push(p.id)
     }
 
-    // Layered layout with dagre.
     const g = new dagre.graphlib.Graph()
     g.setGraph({ rankdir: 'TB', nodesep: NODESEP, ranksep: RANKSEP, marginx: 0, marginy: 0 })
     g.setDefaultEdgeLabel(() => ({}))
@@ -82,14 +77,10 @@ export function layoutTree(people, rootId, branch = 'father') {
         centerY.set(p.id, n?.y ?? 0)
     }
 
-    // Generation = dagre rank. In a TB layout every node of the same rank shares
-    // the same dagre Y, so we map each distinct Y to a row index and pin every
-    // person to a fixed horizontal row. Only X may then be changed by dragging.
     const distinctYs = [...new Set(people.map((p) => g.node(p.id)?.y ?? 0))].sort((a, b) => a - b)
     const rankByY = new Map(distinctYs.map((y, i) => [y, i]))
     const rankOf = (id) => rankByY.get(g.node(id)?.y ?? 0) ?? 0
 
-    // Direct line = all direct ancestors of the root (the whole ancestor tree).
     const ancestors = new Set()
     const queue = [root.id]
     while (queue.length) {
@@ -177,8 +168,6 @@ export function layoutTree(people, rootId, branch = 'father') {
     return { nodes, edges }
 }
 
-/* Recomputes junction («bus») positions from the current person positions.
-   Called while dragging so the connector lines follow the moved people. */
 export function repositionJunctions(nodes) {
     const centers = new Map()
     for (const n of nodes) {

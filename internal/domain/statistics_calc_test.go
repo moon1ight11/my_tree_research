@@ -85,40 +85,36 @@ func TestComputeStatistics_ExtendedFamily(t *testing.T) {
 }
 
 func TestComputeStatistics_Branches(t *testing.T) {
-    root := uuid.New()
-    father := uuid.New()
-    mother := uuid.New()
-    fatherFather := uuid.New()   // дед по отцу
-    motherMother := uuid.New()   // бабушка по матери
-    paternalUncle := uuid.New()  // брат отца
-    maternalAunt := uuid.New()   // сестра матери
-    child := uuid.New()          // общий ребёнок root и (нет супруга в модели)
+	root := uuid.New()
+	father := uuid.New()
+	mother := uuid.New()
+	fatherFather := uuid.New()  // дед по отцу
+	motherMother := uuid.New()  // бабушка по матери
+	paternalUncle := uuid.New() // брат отца
+	maternalAunt := uuid.New()  // сестра матери
+	child := uuid.New()         // общий ребёнок root и (нет супруга в модели)
 
-    people := []Person{
-        {ID: root, Gender: GenderMale, IsAlive: AliveAlive, FatherID: &father, MotherID: &mother},
-        {ID: father, Gender: GenderMale, IsAlive: AliveAlive, FatherID: &fatherFather},
-        {ID: mother, Gender: GenderFemale, IsAlive: AliveAlive, MotherID: &motherMother},
-        {ID: fatherFather, Gender: GenderMale, IsAlive: AliveDead, BirthYear: intPtr(1900), DeathYear: intPtr(1960)},
-        {ID: motherMother, Gender: GenderFemale, IsAlive: AliveDead, BirthYear: intPtr(1905), DeathYear: intPtr(1980)},
-        {ID: paternalUncle, Gender: GenderMale, IsAlive: AliveAlive, FatherID: &fatherFather},
-        {ID: maternalAunt, Gender: GenderFemale, IsAlive: AliveAlive, MotherID: &motherMother},
-        {ID: child, Gender: GenderMale, IsAlive: AliveAlive, FatherID: &root},
-    }
+	people := []Person{
+		{ID: root, Gender: GenderMale, IsAlive: AliveAlive, FatherID: &father, MotherID: &mother},
+		{ID: father, Gender: GenderMale, IsAlive: AliveAlive, FatherID: &fatherFather},
+		{ID: mother, Gender: GenderFemale, IsAlive: AliveAlive, MotherID: &motherMother},
+		{ID: fatherFather, Gender: GenderMale, IsAlive: AliveDead, BirthYear: intPtr(1900), DeathYear: intPtr(1960)},
+		{ID: motherMother, Gender: GenderFemale, IsAlive: AliveDead, BirthYear: intPtr(1905), DeathYear: intPtr(1980)},
+		{ID: paternalUncle, Gender: GenderMale, IsAlive: AliveAlive, FatherID: &fatherFather},
+		{ID: maternalAunt, Gender: GenderFemale, IsAlive: AliveAlive, MotherID: &motherMother},
+		{ID: child, Gender: GenderMale, IsAlive: AliveAlive, FatherID: &root},
+	}
 
-    stats := ComputeStatistics(people, &root, 2024)
+	stats := ComputeStatistics(people, &root, 2024)
 
-    // Папина ветка: father, fatherFather, paternalUncle
-    assert.Equal(t, 3, stats.FathersBranch.Total)
-    // Мамина ветка: mother, motherMother, maternalAunt
-    assert.Equal(t, 3, stats.MothersBranch.Total)
+	assert.Equal(t, 3, stats.FathersBranch.Total)
+	assert.Equal(t, 3, stats.MothersBranch.Total)
 
-    // Средняя продолжительность в папиной ветке: fatherFather (60 лет) — 1 человек с обоими годами
-    assert.NotNil(t, stats.FathersBranch.AvgLifespanMale)
-    assert.InDelta(t, 60.0, *stats.FathersBranch.AvgLifespanMale, 0.01)
+	assert.NotNil(t, stats.FathersBranch.AvgLifespanMale)
+	assert.InDelta(t, 60.0, *stats.FathersBranch.AvgLifespanMale, 0.01)
 
-    // В маминой: motherMother (75 лет)
-    assert.NotNil(t, stats.MothersBranch.AvgLifespanFemale)
-    assert.InDelta(t, 75.0, *stats.MothersBranch.AvgLifespanFemale, 0.01)
+	assert.NotNil(t, stats.MothersBranch.AvgLifespanFemale)
+	assert.InDelta(t, 75.0, *stats.MothersBranch.AvgLifespanFemale, 0.01)
 }
 
 func TestComputeStatistics_Branches_SharedChildFromBothBranches(t *testing.T) {
@@ -140,8 +136,6 @@ func TestComputeStatistics_Branches_SharedChildFromBothBranches(t *testing.T) {
 
 	stats := ComputeStatistics(people, &root, 2024)
 
-	// Корень не входит ни в одну ветку: мамина ветка не проходит через него к его
-	// детям, папина — только его кровные предки/потомки по отцовской линии.
 	assert.Equal(t, 2, stats.FathersBranch.Total) // father, paternalGrandfather
 	assert.Equal(t, 1, stats.MothersBranch.Total) // mother
 }

@@ -72,3 +72,18 @@ select {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent iOS auto-zoom when focusing small form controls. */
+@media (max-width: 640px) {
+
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+    }
+}

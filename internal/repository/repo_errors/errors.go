@@ -15,8 +15,6 @@ const (
 	pgCodeNotNullViolation = "23502"
 )
 
-// Sentinel-ошибки уровня персистентности.
-// Usecase маппит их в HTTP-коды.
 var (
 	ErrNotFound       = errors.New("not found")
 	ErrAlreadyExists  = errors.New("already exists")
@@ -24,8 +22,6 @@ var (
 	ErrCheckViolation = errors.New("check violation")
 )
 
-// Map переводит ошибку драйвера/БД в sentinel-ошибку.
-// Возвращает исходную ошибку, если не распознана.
 func Map(err error) error {
 	if err == nil {
 		return nil

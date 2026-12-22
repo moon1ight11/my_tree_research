@@ -53,9 +53,11 @@
 .catWorld {
     --cat: #4a6fa5;
 }
+
 .catRussia {
     --cat: #a85a3c;
 }
+
 .catSelf {
     --cat: #3f7d3f;
 }
@@ -188,4 +190,34 @@
 .tipName {
     margin-top: 2px;
     opacity: 0.75;
+}
+
+@media (max-width: 640px) {
+    .overlay {
+        padding: 0;
+    }
+
+    .panel {
+        max-width: 100%;
+        border-radius: 0;
+    }
+
+    .header {
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .segBtn,
+    .segActive {
+        padding: 7px 9px;
+    }
+
+    .scroll {
+        padding: 12px;
+    }
+
+    .close {
+        width: 40px;
+        height: 40px;
+    }
 }

@@ -6,12 +6,11 @@ import styles from './Timeline.module.css'
 
 const MARKER = 12
 const LANE_H = 18
-const BAND_TOP = 18 // space above the axis for world markers
-const BAND_BOTTOM = 30 // space below the axis for tick labels
-const MIN_GAP = 18 // horizontal gap between markers on one lane
+const BAND_TOP = 18
+const BAND_BOTTOM = 30
+const MIN_GAP = 18
 const PAD = 140
 
-// Visible time window (years) shown across the screen width.
 const SPANS = [
     [10, '10 лет'],
     [50, '50 лет'],
@@ -19,7 +18,6 @@ const SPANS = [
     ['all', 'Всё'],
 ]
 
-// Pick a "nice" tick step so labels are at least ~64px apart.
 function niceStep(pxPerYear) {
     const candidates = [1, 2, 5, 10, 20, 50, 100]
     for (const s of candidates) {
@@ -28,7 +26,6 @@ function niceStep(pxPerYear) {
     return 200
 }
 
-// Place markers on stacked lanes so that they do not overlap.
 function assignLanes(items, xOf, minGap) {
     const sorted = [...items].sort((a, b) => xOf(a) - xOf(b))
     const lastX = []
@@ -71,7 +68,6 @@ export default function Timeline({ open, onClose, people = [], onPersonClick }) 
         retry: false,
     })
 
-    // Track the width of the scroll area to map the visible span to pixels.
     useEffect(() => {
         const el = scrollRef.current
         if (!el) return

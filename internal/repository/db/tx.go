@@ -6,8 +6,6 @@ import (
 	"fmt"
 )
 
-// Querier — общий интерфейс для *sql.DB и *sql.Tx.
-// Позволяет репозиториям работать и вне, и внутри транзакции.
 type Querier interface {
 	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
 	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)

@@ -9,7 +9,6 @@ import styles from './TreeView.module.css'
 
 const nodeTypes = { person: PersonCard, union: UnionNode }
 
-// Concrete colours for the MiniMap (rendered on a <canvas>, so CSS vars don't apply).
 const MINIMAP_COLORS = {
     male: '#3d5a80',
     female: '#9d4e4e',
@@ -36,7 +35,6 @@ export default function TreeView({ people, rootId, branch, positions, onMovePers
     const buildNodes = useCallback(() => {
         const withOverrides = layout.nodes.map((n) => {
             if (n.type === 'person' && positions && positions[n.id]) {
-                // The generation row (Y) stays fixed; only the saved X is applied.
                 return { ...n, position: { x: positions[n.id].x, y: n.position.y } }
             }
             return n
@@ -46,14 +44,12 @@ export default function TreeView({ people, rootId, branch, positions, onMovePers
 
     const [nodes, setNodes] = useState(buildNodes)
 
-    // Rebuild when the branch/data change or when saved positions change.
     useEffect(() => {
         setNodes(buildNodes())
     }, [buildNodes])
 
     const onNodesChange = useCallback((changes) => {
         setNodes((nds) => {
-            // Generation rows are fixed: ignore any vertical movement, keep X only.
             const fixedY = new Map(nds.map((n) => [n.id, n.position.y]))
             const pinned = changes.map((ch) => {
                 if (ch.type !== 'position') return ch

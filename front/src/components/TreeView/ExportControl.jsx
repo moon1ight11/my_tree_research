@@ -4,7 +4,7 @@ import { toPng } from 'html-to-image'
 import styles from './ExportControl.module.css'
 
 const SCALES = [1, 2, 3, 4]
-const PADDING = 60 // margin around the tree, in graph coordinates
+const PADDING = 60
 
 function readBackground() {
     const bg = getComputedStyle(document.body).backgroundColor
@@ -29,7 +29,6 @@ export default function ExportControl() {
                 return
             }
 
-            // Bounding box of the whole (filtered) branch, expanded by padding.
             const raw = getNodesBounds(nodes)
             const bounds = {
                 x: raw.x - PADDING,
@@ -38,8 +37,6 @@ export default function ExportControl() {
                 height: raw.height + PADDING * 2,
             }
 
-            // The output pixel size grows with the chosen scale factor,
-            // so large trees stay legible.
             const width = Math.ceil(bounds.width * scale)
             const height = Math.ceil(bounds.height * scale)
 

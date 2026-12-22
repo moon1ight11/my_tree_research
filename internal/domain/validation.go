@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
-	"time"
 )
 
 var emailRegex = regexp.MustCompile(`^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$`)
@@ -38,7 +37,6 @@ func ValidatePassword(password string) error {
 	return nil
 }
 
-// NormalizeEmail — нормализация к lower (решение E2).
 func NormalizeEmail(email string) string {
 	return strings.ToLower(strings.TrimSpace(email))
 }
@@ -87,7 +85,6 @@ func ValidatePerson(p *Person, currentYear int) error {
 	if p.BirthYear != nil && p.DeathYear != nil && *p.DeathYear < *p.BirthYear {
 		return fmt.Errorf("%w: death_year cannot be before birth_year", ErrInvalidData)
 	}
-	// текстовые поля до 5000
 	for name, v := range map[string]*string{
 		"birth_place": p.BirthPlace, "death_cause": p.DeathCause,
 		"death_place": p.DeathPlace, "burial_place": p.BurialPlace,
@@ -116,5 +113,3 @@ func ValidateLifeEvent(e *LifeEvent, currentYear int) error {
 	}
 	return nil
 }
-
-var _ = time.Now // заглушка, если time не используется напрямую

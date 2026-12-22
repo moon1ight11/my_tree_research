@@ -24,7 +24,6 @@ export function filterByBranch(people, rootId, mode) {
     const otherParentId = mode === 'father' ? root.mother_id : root.father_id
 
     if (!parentId || !byId.has(parentId)) {
-        // Нет отца/матери — ветка пустая (только корень)
         return [root]
     }
 

@@ -1,6 +1,9 @@
 package delivery
 
 import (
+	"net/http"
+
+	_ "my_tree_research/docs"
 	"my_tree_research/internal/app"
 	"my_tree_research/internal/delivery/middleware"
 
@@ -20,7 +23,17 @@ func NewRouter(a *app.App) *gin.Engine {
 	r.Use(middleware.RequestLogger(a.Logger))
 	r.Use(middleware.CORS(a.Config.CORS))
 
-	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+	r.GET("/health", func(c *gin.Context) {
+		if err := a.DB.PingContext(c.Request.Context()); err != nil {
+			c.JSON(http.StatusServiceUnavailable, gin.H{"status": "unavailable"})
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"status": "ok"})
+	})
+
+	if a.Config.Server.Mode != "production" {
+		r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+	}
 	r.Static("/uploads", a.Config.Uploads.BaseDir)
 
 	pub := r.Group("/api/v1/public")

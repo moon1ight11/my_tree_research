@@ -13,6 +13,5 @@ export function savePositions(map) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(map))
     } catch {
-        /* storage may be unavailable — ignore */
     }
 }

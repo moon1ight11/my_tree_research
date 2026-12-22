@@ -3,7 +3,7 @@ services:
     image: postgres:15-alpine
     environment:
       POSTGRES_USER: ${DB_USER:-mytreeresearch}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
       POSTGRES_DB: ${DB_NAME:-mytreeresearch}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
@@ -17,8 +17,60 @@ services:
         ]
       interval: 5s
       timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VERSION: dev
+    environment:
+      CONFIG_PATH: /app/config.yaml
+      SERVER_PORT: "8080"
+      SERVER_MODE: ${SERVER_MODE:-development}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_USER: ${DB_USER:-mytreeresearch}
+      DB_PASSWORD: ${DB_PASSWORD:-changeme}
+      DATABASE_NAME: ${DB_NAME:-mytreeresearch}
+      DATABASE_SSLMODE: disable
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-random-string-at-least-32-chars}
+      JWT_TTL_HOURS: ${JWT_TTL_HOURS:-8}
+      JWT_COOKIE_NAME: ${JWT_COOKIE_NAME:-access_token}
+      UPLOADS_BASE_DIR: /app/uploads
+      LOGGER_OUTPUT: ${LOGGER_OUTPUT:-stdout}
+      LOGGER_LEVEL: ${LOGGER_LEVEL:-INFO}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+    ports:
+      - "8080:8080"
+    volumes:
+      - uploads:/app/uploads
+      - logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
       retries: 5
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
   pgdata:
+  uploads:
+  logs:

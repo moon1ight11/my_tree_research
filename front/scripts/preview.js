@@ -30,6 +30,7 @@ server.listen(PORT, () => console.log(`[preview] http://localhost:${PORT}`))
 function mime(p) {
     if (p.endsWith('.js')) return 'application/javascript'
     if (p.endsWith('.css')) return 'text/css'
+    if (p.endsWith('.webmanifest')) return 'application/manifest+json'
     if (p.endsWith('.map')) return 'application/json'
     if (p.endsWith('.svg')) return 'image/svg+xml'
     if (p.endsWith('.png')) return 'image/png'

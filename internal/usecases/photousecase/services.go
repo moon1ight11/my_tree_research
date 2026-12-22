@@ -31,7 +31,6 @@ func (u *PhotoCases) Upload(ctx context.Context, userID, personID uuid.UUID, r i
 	mime := http.DetectContentType(head)
 	switch mime {
 	case "image/jpeg", "image/png", "image/webp":
-		// ok
 	default:
 		u.logger.Warn("photo upload rejected: bad mime",
 			"user_id", userID, "person_id", personID, "mime", mime)

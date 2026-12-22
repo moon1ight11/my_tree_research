@@ -11,6 +11,7 @@ const ROOT = path.resolve(__dirname, '..')
 const PORT = 5173
 const BACKEND = 'http://localhost:8080'
 const DIST = path.join(ROOT, 'dist')
+const PUBLIC = path.join(ROOT, 'public')
 
 const ctx = await esbuild.context({
     entryPoints: [path.join(ROOT, 'src/main.jsx')],
@@ -39,8 +40,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (url.pathname !== '/' && !url.pathname.endsWith('.html')) {
-        const fp = path.join(DIST, url.pathname)
-        if (existsSync(fp)) {
+        const distFp = path.join(DIST, url.pathname)
+        const pubFp = path.join(PUBLIC, url.pathname)
+        const fp = existsSync(distFp) ? distFp : existsSync(pubFp) ? pubFp : null
+        if (fp) {
             const data = await readFile(fp)
             res.writeHead(200, { 'Content-Type': mime(fp) })
             res.end(data)
@@ -58,6 +61,7 @@ server.listen(PORT, () => console.log(`[dev] http://localhost:${PORT}`))
 function mime(p) {
     if (p.endsWith('.js')) return 'application/javascript'
     if (p.endsWith('.css')) return 'text/css'
+    if (p.endsWith('.webmanifest')) return 'application/manifest+json'
     if (p.endsWith('.map')) return 'application/json'
     if (p.endsWith('.svg')) return 'image/svg+xml'
     if (p.endsWith('.png')) return 'image/png'

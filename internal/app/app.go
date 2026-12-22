@@ -29,25 +29,25 @@ import (
 )
 
 type Handlers struct {
-	User   *userhandler.UserHandler
-	Person *personhandler.PersonHandler
-	Event  *eventhandler.EventHandler
+	User     *userhandler.UserHandler
+	Person   *personhandler.PersonHandler
+	Event    *eventhandler.EventHandler
 	Photo    *photohandler.PhotoHandler
 	Stats    *statisticshandler.StatisticHandler
 	Position *positionhandler.PositionHandler
 }
 
 type Usecases struct {
-	User   userusecase.UserUsecase
-	Person personusecase.PersonUsecase
-	Event  eventusecase.EventUsecase
+	User     userusecase.UserUsecase
+	Person   personusecase.PersonUsecase
+	Event    eventusecase.EventUsecase
 	Photo    photousecase.PhotoUsecase
 	Stats    statisticsusecase.StatisticsUsecase
 	Position positionusecase.PositionUsecase
 }
 
 type Repositories struct {
-	User   userrepo.UserRepository
+	User     userrepo.UserRepository
 	Person   personrepo.PersonRepository
 	Event    eventrepo.EventRepository
 	Position positionrepo.PositionRepository
@@ -109,26 +109,26 @@ func NewApp(ctx context.Context) (*App, error) {
 	Images := imagestore.NewImageStore(cfg.Uploads)
 
 	repos := Repositories{
-		User:   userrepo.NewUserRepo(pool),
-		Person: personrepo.NewPersonRepo(pool),
+		User:     userrepo.NewUserRepo(pool),
+		Person:   personrepo.NewPersonRepo(pool),
 		Event:    eventrepo.NewEventRepo(pool),
 		Position: positionrepo.NewPositionRepo(pool),
 	}
 
 	uc := Usecases{
-		User:   userusecase.NewUserUsecase(repos.User, log),
-		Person: personusecase.NewPersonCases(repos.Person, repos.User, repos.Event, Images, log),
-		Event:  eventusecase.NewEventCases(repos.Event, repos.Person, log),
-		Photo:  photousecase.NewPhotoCases(repos.Person, Images, log),
+		User:     userusecase.NewUserUsecase(repos.User, log),
+		Person:   personusecase.NewPersonCases(repos.Person, repos.User, repos.Event, Images, log),
+		Event:    eventusecase.NewEventCases(repos.Event, repos.Person, log),
+		Photo:    photousecase.NewPhotoCases(repos.Person, Images, log),
 		Stats:    statisticsusecase.NewStatisticCases(repos.Person, repos.User, log),
 		Position: positionusecase.NewPositionCases(repos.Position, log),
 	}
 
 	h := Handlers{
-		User:   userhandler.NewUserHandler(uc.User, jwtMgr, cfg, log),
-		Person: personhandler.NewPersonHandler(uc.Person, log),
-		Event:  eventhandler.NewEventHandler(uc.Event, log),
-		Photo:  photohandler.NewPhotoHandler(uc.Photo, cfg, log),
+		User:     userhandler.NewUserHandler(uc.User, jwtMgr, cfg, log),
+		Person:   personhandler.NewPersonHandler(uc.Person, log),
+		Event:    eventhandler.NewEventHandler(uc.Event, log),
+		Photo:    photohandler.NewPhotoHandler(uc.Photo, cfg, log),
 		Stats:    statisticshandler.NewStatisticHandler(uc.Stats, log),
 		Position: positionhandler.NewPositionHandler(uc.Position, log),
 	}

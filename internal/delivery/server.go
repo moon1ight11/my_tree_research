@@ -17,7 +17,6 @@ type Server struct {
 	logger logger.Logger
 }
 
-// New создаёт сервер с готовым роутером.
 func NewServer(a *app.App, r *gin.Engine) *Server {
 	return &Server{
 		http: &http.Server{
@@ -29,7 +28,6 @@ func NewServer(a *app.App, r *gin.Engine) *Server {
 	}
 }
 
-// Run запускает сервер. Блокирует до Shutdown или ошибки.
 func (s *Server) Run() error {
 	s.logger.Info("http server starting", "addr", s.http.Addr)
 	err := s.http.ListenAndServe()
@@ -39,7 +37,6 @@ func (s *Server) Run() error {
 	return nil
 }
 
-// Shutdown мягко останавливает сервер.
 func (s *Server) Shutdown(ctx context.Context) error {
 	s.logger.Info("http server shutting down")
 	if err := s.http.Shutdown(ctx); err != nil {

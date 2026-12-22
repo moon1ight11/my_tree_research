@@ -57,9 +57,6 @@ func (r *UserRepo) GetByID(ctx context.Context, id uuid.UUID) (*domain.User, err
 	return &u, nil
 }
 
-// SetRootPersonIfNull ставит root_person_id, только если он ещё NULL.
-// Идемпотентно: повторный вызов с другим personID не перезапишет.
-// Возвращает nil и при «уже установлен», и при успехе — usecase не должен различать.
 func (r *UserRepo) SetRootPersonIfNull(ctx context.Context, userID, personID uuid.UUID) error {
 	const query = `
         UPDATE users

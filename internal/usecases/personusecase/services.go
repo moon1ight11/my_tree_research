@@ -94,7 +94,7 @@ func (u *PersonCases) Update(ctx context.Context, userID uuid.UUID, p *domain.Pe
 }
 
 func (u *PersonCases) Delete(ctx context.Context, userID, personID uuid.UUID) error {
-	existing, err := u.people.GetByID(ctx, personID, userID) // сохраняем existing
+	existing, err := u.people.GetByID(ctx, personID, userID)
 	if err != nil {
 		return wrap("Delete", err)
 	}

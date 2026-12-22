@@ -1,5 +1,5 @@
 import esbuild from 'esbuild'
-import { rmSync, cpSync } from 'node:fs'
+import { rmSync, cpSync, existsSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -24,5 +24,12 @@ await esbuild.build({
 })
 
 cpSync(path.join(ROOT, 'index.html'), path.join(DIST, 'index.html'))
+
+const PUBLIC = path.join(ROOT, 'public')
+if (existsSync(PUBLIC)) {
+    for (const entry of readdirSync(PUBLIC)) {
+        cpSync(path.join(PUBLIC, entry), path.join(DIST, entry), { recursive: true })
+    }
+}
 
 console.log('build done →', DIST)

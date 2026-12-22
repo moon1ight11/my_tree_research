@@ -8,20 +8,16 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// Response — тело ошибки (ТЗ §7.1).
 type Response struct {
 	Error string `json:"error"`
 }
 
-// Write отправляет ошибку клиенту с маппингом доменных ошибок в HTTP-статусы.
-// Внутренние ошибки (500) логируются, клиенту отдаётся общее сообщение.
 func Write(c *gin.Context, err error, logger interface {
 	Error(msg string, kv ...any)
 	Warn(msg string, kv ...any)
 }) {
 	status, msg := mapError(err)
 
-	// Логируем: 5xx — ERROR, 4xx — WARN
 	if status >= 500 {
 		logger.Error("request error", "status", status, "err", err.Error())
 	} else {

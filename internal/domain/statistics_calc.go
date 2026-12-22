@@ -7,11 +7,9 @@ import (
 	"github.com/google/uuid"
 )
 
-// ComputeStatistics — чистая функция. Вход: все люди пользователя, rootID, текущий год.
 func ComputeStatistics(people []Person, rootID *uuid.UUID, currentYear int) Statistics {
 	stats := Statistics{}
 
-	// Индекс по id
 	byID := make(map[uuid.UUID]Person, len(people))
 	childrenOf := make(map[uuid.UUID][]uuid.UUID) // parentID → []childID
 	for _, p := range people {
@@ -24,7 +22,6 @@ func ComputeStatistics(people []Person, rootID *uuid.UUID, currentYear int) Stat
 		}
 	}
 
-	// --- Базовые счётчики ---
 	stats.TotalPeople = len(people)
 	for _, p := range people {
 		switch p.IsAlive {
@@ -45,14 +42,12 @@ func ComputeStatistics(people []Person, rootID *uuid.UUID, currentYear int) Stat
 		}
 	}
 
-	// --- Средняя продолжительность жизни ---
 	stats.AvgLifespan = avgLifespan(people, nil)
 	male := GenderMale
 	female := GenderFemale
 	stats.AvgLifespanMale = avgLifespan(people, &male)
 	stats.AvgLifespanFemale = avgLifespan(people, &female)
 
-	// Если корень не задан — родственные категории и ветки не считаем
 	if rootID == nil {
 		return stats
 	}
@@ -61,10 +56,8 @@ func ComputeStatistics(people []Person, rootID *uuid.UUID, currentYear int) Stat
 		return stats
 	}
 
-	// --- Поколения (BFS от корня) ---
 	gens := computeGenerations(root.ID, byID, childrenOf)
 
-	// --- Распределение по поколениям ---
 	genCount := map[int]int{}
 	minGen, maxGen := 0, 0
 	first := true
@@ -92,22 +85,18 @@ func ComputeStatistics(people []Person, rootID *uuid.UUID, currentYear int) Stat
 	sort.Slice(gensList, func(i, j int) bool { return gensList[i].Generation < gensList[j].Generation })
 	stats.PeopleByGeneration = gensList
 
-	// --- Родственные категории ---
 	stats.Siblings, stats.Cousins = countSiblingsAndCousins(root, gens, byID)
 	stats.UnclesAunts = countUnclesAunts(root, gens)
 	stats.Children = countChildren(root, byID, childrenOf)
 	stats.Grandchildren = countGrandchildren(root, byID, childrenOf)
 	stats.Nephews = countNephews(root, gens, byID)
 
-	// --- Ветки ---
 	stats.FathersBranch = computeBranch(root.FatherID, root.MotherID, root, byID, childrenOf)
 	stats.MothersBranch = computeBranch(root.MotherID, root.FatherID, root, byID, childrenOf)
 
 	return stats
 }
 
-// avgLifespan — средняя (death_year - birth_year) по людям с обоими годами.
-// gender == nil → все; иначе фильтр по полу.
 func avgLifespan(people []Person, gender *Gender) *float64 {
 	var sum, count int
 	for _, p := range people {
@@ -127,10 +116,6 @@ func avgLifespan(people []Person, gender *Gender) *float64 {
 	return &v
 }
 
-// computeGenerations — BFS от корня по связям родитель-ребёнок в обе стороны.
-// generation(root) = 0; родитель = −1; ребёнок = +1.
-// При конфликте (два пути дают разное поколение) берётся ближайшее к корню
-// (минимальное по модулю): спуск к общему ребёнку не должен «поднимать» предка.
 func computeGenerations(rootID uuid.UUID, byID map[uuid.UUID]Person, childrenOf map[uuid.UUID][]uuid.UUID) map[uuid.UUID]int {
 	gens := map[uuid.UUID]int{rootID: 0}
 	queue := []uuid.UUID{rootID}
@@ -144,7 +129,6 @@ func computeGenerations(rootID uuid.UUID, byID map[uuid.UUID]Person, childrenOf 
 			continue
 		}
 
-		// Вверх: родители → gen − 1
 		if p.FatherID != nil {
 			relax(*p.FatherID, curGen-1, gens, &queue)
 		}
@@ -152,7 +136,6 @@ func computeGenerations(rootID uuid.UUID, byID map[uuid.UUID]Person, childrenOf 
 			relax(*p.MotherID, curGen-1, gens, &queue)
 		}
 
-		// Вниз: дети → gen + 1
 		for _, childID := range childrenOf[cur] {
 			relax(childID, curGen+1, gens, &queue)
 		}
@@ -179,9 +162,6 @@ func absInt(v int) int {
 	return v
 }
 
-// countSiblingsAndCousins:
-// siblings — дети отца или матери корня (общие родители с корнем), кроме самого корня.
-// cousins — все остальные на уровне 0, кроме корня и siblings.
 func countSiblingsAndCousins(root Person, gens map[uuid.UUID]int, byID map[uuid.UUID]Person) (siblings, cousins int) {
 	rootParents := map[uuid.UUID]bool{}
 	if root.FatherID != nil {
@@ -207,7 +187,6 @@ func countSiblingsAndCousins(root Person, gens map[uuid.UUID]int, byID map[uuid.
 	return
 }
 
-// countUnclesAunts — все на уровне −1, кроме отца и матери корня.
 func countUnclesAunts(root Person, gens map[uuid.UUID]int) int {
 	n := 0
 	for id, g := range gens {
@@ -223,12 +202,10 @@ func countUnclesAunts(root Person, gens map[uuid.UUID]int) int {
 	return n
 }
 
-// countChildren — люди с father_id = root.id или mother_id = root.id.
 func countChildren(root Person, byID map[uuid.UUID]Person, childrenOf map[uuid.UUID][]uuid.UUID) int {
 	return len(childrenOf[root.ID])
 }
 
-// countGrandchildren — люди, у которых родитель — ребёнок корня.
 func countGrandchildren(root Person, byID map[uuid.UUID]Person, childrenOf map[uuid.UUID][]uuid.UUID) int {
 	n := 0
 	for _, childID := range childrenOf[root.ID] {
@@ -237,9 +214,7 @@ func countGrandchildren(root Person, byID map[uuid.UUID]Person, childrenOf map[u
 	return n
 }
 
-// countNephews — люди на уровне +1, у которых родитель — sibling корня (не сам корень).
 func countNephews(root Person, gens map[uuid.UUID]int, byID map[uuid.UUID]Person) int {
-	// Сначала определим siblings (как в countSiblingsAndCousins)
 	rootParents := map[uuid.UUID]bool{}
 	if root.FatherID != nil {
 		rootParents[*root.FatherID] = true
@@ -273,10 +248,6 @@ func countNephews(root Person, gens map[uuid.UUID]int, byID map[uuid.UUID]Person
 	return n
 }
 
-// computeBranch — ветка от родителя (father/mother), зеркально filterByBranch во фронте.
-// BFS от parentID в обе стороны; противоположный родитель и сам корень в ветку не входят
-// и не проходятся насквозь. Так общая линия (например, ребёнок корня) достижима от обоих
-// родителей, а ветка противоположного родителя — нет.
 func computeBranch(parentID *uuid.UUID, otherParentID *uuid.UUID, root Person, byID map[uuid.UUID]Person, childrenOf map[uuid.UUID][]uuid.UUID) BranchStats {
 	if parentID == nil {
 		return BranchStats{}

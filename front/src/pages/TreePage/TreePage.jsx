@@ -44,6 +44,7 @@ export default function TreePage() {
     const [statsOpen, setStatsOpen] = useState(false)
     const [timelineOpen, setTimelineOpen] = useState(false)
     const [editPositions, setEditPositions] = useState(false)
+    const [menuOpen, setMenuOpen] = useState(false)
     const [branch, setBranch] = useState('father')
 
     const { data: savedPositions } = useQuery({
@@ -169,6 +170,31 @@ export default function TreePage() {
     }
     const isEmpty = !people || people.length === 0
 
+    const actionButtons = (
+        <>
+            <button
+                onClick={() => setEditPositions((v) => !v)}
+                className={editPositions ? styles.branchActive : styles.btnGhost}
+            >
+                {editPositions ? 'Готово' : 'Редактировать дерево'}
+            </button>
+            {editPositions && (
+                <button onClick={resetLayout} className={styles.btnGhost}>
+                    Сбросить позиции
+                </button>
+            )}
+            <button onClick={() => setTimelineOpen(true)} className={styles.btnGhost}>
+                Таймлайн
+            </button>
+            <button onClick={() => setStatsOpen(true)} className={styles.btnGhost}>
+                Статистика
+            </button>
+            <button onClick={logout} className={styles.btnGhost}>
+                Выйти
+            </button>
+        </>
+    )
+
     return (
         <div className={styles.page}>
             <header className={styles.header}>
@@ -201,25 +227,24 @@ export default function TreePage() {
 
                 <div className={styles.actions}>
                     <button
-                        onClick={() => setEditPositions((v) => !v)}
-                        className={editPositions ? styles.branchActive : styles.btnGhost}
+                        className={styles.menuBtn}
+                        onClick={() => setMenuOpen((v) => !v)}
+                        aria-label="Меню"
+                        aria-expanded={menuOpen}
                     >
-                        {editPositions ? 'Готово' : 'Редактировать дерево'}
+                        ☰
                     </button>
-                    {editPositions && (
-                        <button onClick={resetLayout} className={styles.btnGhost}>
-                            Сбросить позиции
-                        </button>
+                    {menuOpen && (
+                        <>
+                            <div
+                                className={styles.menuBackdrop}
+                                onClick={() => setMenuOpen(false)}
+                            />
+                            <div className={styles.menu} onClick={() => setMenuOpen(false)}>
+                                {actionButtons}
+                            </div>
+                        </>
                     )}
-                    <button onClick={() => setTimelineOpen(true)} className={styles.btnGhost}>
-                        Таймлайн
-                    </button>
-                    <button onClick={() => setStatsOpen(true)} className={styles.btnGhost}>
-                        Статистика
-                    </button>
-                    <button onClick={logout} className={styles.btnGhost}>
-                        Выйти
-                    </button>
                 </div>
             </header>
 

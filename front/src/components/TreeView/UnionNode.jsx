@@ -2,8 +2,6 @@ import { memo } from 'react'
 import { Handle, Position } from '@xyflow/react'
 import styles from './UnionNode.module.css'
 
-/* A small junction dot that represents a couple (or single parent) and acts
-   as the shared «bus» point between parents and their children. */
 function UnionNode({ data }) {
     return (
         <div className={`${styles.dot} ${data?.direct ? styles.direct : ''}`}>

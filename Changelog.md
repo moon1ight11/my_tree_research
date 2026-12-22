@@ -10,9 +10,8 @@
   `front/Dockerfile` + `front/nginx.conf.template` для SPA и reverse-proxy.
 - `docker-compose.yml` (dev: postgres + backend + frontend) и `docker-compose.prod.yml`
   (образы из GHCR, healthcheck, volume для загрузок и логов).
-- CI/CD в GitHub Actions: `ci.yml` (lint/test/build + сборка образов), `release.yml`
-  (публикация образов в GHCR и GitHub Release по тегу `vX.Y.Z`), `docker-cleanup.yml`.
-- Dependabot для Go, npm, Docker и GitHub Actions.
+- CI/CD в GitHub Actions: `release.yml` — по тегу `vX.Y.Z` публикует образы
+  `my-tree-research-backend` и `my-tree-research-frontend` в GHCR и создаёт GitHub Release.
 - Документация: `Readme.md`, `Changelog.md`, `Release.md`.
 
 ### Изменено

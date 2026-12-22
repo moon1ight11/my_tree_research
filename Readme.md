@@ -57,9 +57,8 @@
 ### Инфраструктура
 - **Docker** — два образа: `backend` (Go) и `frontend` (nginx со SPA и reverse-proxy)
 - **Docker Compose** — dev (`docker-compose.yml`) и prod (`docker-compose.prod.yml`)
-- **GitHub Actions** — CI (lint/test/build), релиз-пайплайн (GHCR + GitHub Release),
-  очистка старых версий пакетов
-- **Dependabot** — обновления Go, npm, Docker и GitHub Actions
+- **GitHub Actions** — релиз-пайплайн по тегу `vX.Y.Z`: публикация образов в GHCR
+  и GitHub Release
 
 ## Архитектура
 Слоистое разделение (Clean Architecture):
@@ -272,15 +271,10 @@ docker run --rm -v my_tree_research_uploads:/data -v "$PWD":/backup alpine \
 Настройте регулярный бэкап (cron/systemd) на внешнее хранилище.
 
 ## CI/CD и релизы
-- **`.github/workflows/ci.yml`** — на push/PR в `master`: `gofmt`, `go vet`, `go test -race`,
-  сборка backend, `npm ci` + сборка frontend, проверочная сборка обоих Docker-образов.
 - **`.github/workflows/release.yml`** — запускается по push тега `vX.Y.Z` (или вручную через
   `workflow_dispatch`): тесты → публикация `my-tree-research-backend` и
   `my-tree-research-frontend` в GHCR с тегами `X.Y.Z`, `X.Y`, `sha-<short>`, `latest` →
   GitHub Release с автоматически сгенерированными notes и текстом из `Changelog.md`.
-- **`.github/workflows/docker-cleanup.yml`** — еженедельно удаляет старые версии пакетов GHCR
-  (оставляет последние 20 тегов и `latest`/`sha-*`).
-- **`.github/dependabot.yml`** — недельные PR для Go, npm, Docker и GitHub Actions.
 
 Подробный пошаговый процесс релиза — в `Release.md`, история изменений — в `Changelog.md`.
 

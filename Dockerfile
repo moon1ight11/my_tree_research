@@ -19,7 +19,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
     -ldflags="-s -w" \
     -o /out/server ./cmd
 
-FROM alpine:3.21 AS runtime
+FROM alpine:3.25 AS runtime
 
 RUN apk add --no-cache ca-certificates tzdata \
     && addgroup -S app -g 10001 \
